@@ -1,0 +1,487 @@
+@import 'tailwindcss';
+@import '../features/erp/erp.css';
+@plugin 'tailwindcss-animate';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --font-plusjakarta: 'Segoe UI', Arial, sans-serif;
+}
+
+/* ===================== Tailwind theme ===================== */
+@theme {
+  --breakpoint-*: initial;
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1472px;
+
+  --font-*: initial;
+  --font-plus-jakarta: 'Segoe UI', Arial, sans-serif;
+
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-white: #ffffff;
+  --color-black: #171718;
+  --color-primary: #246c60;
+  --color-warning: #ff294f;
+
+  --color-gray-100: #fafbfc;
+  --color-gray-200: #f9fafb;
+  --color-gray-300: #e2e8f0;
+  --color-gray-400: #f5f7fa;
+  --color-gray-500: #b9bec6;
+  --color-gray-600: #9ca3af;
+  --color-gray-700: #6b7280;
+  --color-gray: #525866;
+
+  --color-danger: #ef4444;
+  --color-danger-light: #fee2e2;
+  --color-success: #22c55e;
+  --color-success-light: #dcfce7;
+  --color-warning: #eab308;
+
+  --color-destructive: #ef4444;
+  --color-destructive-light: #fee2e2;
+
+  --color-light-theme: #f4f7ff;
+  --color-light-orange: #ffedd5;
+  --color-light-blue: #e0f2fe;
+  --color-light-purple: #f3e8ff;
+
+  --shadow-3xl: 0 1px 2px 0 rgba(95, 74, 46, 0.08), 0 0 0 1px rgba(227, 225, 222, 0.4);
+  --shadow-sm: 0 1px 2px 0 rgba(113, 116, 152, 0.1);
+
+  --animate-accordion-down: accordion-down 0.3s ease-out;
+  --animate-accordion-up: accordion-up 0.3s ease-out;
+  --animate-caret-blink: caret-blink 1.25s ease-out infinite;
+
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
+  @keyframes caret-blink {
+    0%,
+    70%,
+    100% {
+      opacity: 1;
+    }
+    20%,
+    50% {
+      opacity: 0;
+    }
+  }
+}
+
+@utility container {
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+@layer base {
+  button {
+    @apply cursor-pointer;
+  }
+}
+
+/* ===== Sidebar (existing) ===== */
+
+.sidebar .nav-link {
+  @apply text-gray hover:bg-light-theme flex items-center gap-2.5 rounded-lg px-5 py-2.5 text-sm leading-tight font-medium transition hover:text-black;
+}
+.nav-item.sub-menu-active {
+  @apply bg-light-theme text-primary!;
+}
+.nav-item.active {
+  @apply bg-light-theme text-primary font-semibold;
+}
+.sidebar .submenu > li > a {
+  @apply hover:bg-light-theme hover:text-primary flex rounded-lg px-2 py-1 font-medium text-gray-700 transition;
+}
+.sidebar.closed {
+  @apply w-65 lg:w-15;
+}
+.sidebar.closed h3 {
+  @apply rounded-none;
+}
+.sidebar.closed h3 > span {
+  @apply hidden;
+}
+.sidebar.closed h3 > svg {
+  @apply block;
+}
+.sidebar.closed .submenu {
+  @apply lg:hidden;
+}
+.sidebar .nav-link span {
+  @apply whitespace-nowrap transition-all;
+}
+.sidebar.closed .nav-link span {
+  @apply lg:invisible lg:w-0;
+}
+.sidebar.closed .sidemenu {
+  @apply px-2.5 lg:px-0;
+}
+.sidebar.closed .upgrade-menu {
+  @apply hidden;
+}
+.sidebar.open {
+  @apply left-0;
+}
+#overlay.open {
+  @apply block;
+}
+
+.bg-warning:hover {
+  background-color: #fde047; /* warna hover */
+}
+
+.bg-success {
+  background-color: var(--color-success);
+  color: white;
+}
+
+.bg-success:hover {
+  background-color: #3ee175;
+}
+
+.bg-danger {
+  background-color: var(--color-danger);
+  color: white;
+}
+
+.bg-danger:hover {
+  background-color: #f87171;
+}
+/* ===================== PRINT HELPERS (A4) ===================== */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    background: #fff !important;
+  }
+
+  /* sembunyikan chrome aplikasi */
+  header,
+  aside,
+  nav,
+  .app-topbar,
+  .app-sidebar,
+  .print-hidden {
+    display: none !important;
+  }
+
+  /* pastikan konten tidak terpotong */
+  .overflow-x-auto,
+  .overflow-y-auto {
+    overflow: visible !important;
+  }
+
+  /* Table header repeat */
+  .print-table thead {
+    display: table-header-group;
+  }
+  .print-table tfoot {
+    display: table-row-group;
+  }
+
+  /* flatten cards saat print */
+  .print-flat {
+    border-radius: 0 !important;
+  }
+  .shadow,
+  .shadow-sm,
+  .shadow-md,
+  .shadow-lg {
+    box-shadow: none !important;
+  }
+
+  /* === Wadah utama tiap dokumen A4 === */
+  .print-container {
+    width: 186mm !important; /* 210mm - (2 x 12mm) */
+    margin: 0 auto !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+  }
+  .print-container * {
+    box-sizing: border-box !important;
+  }
+
+  /* Hindari pecah blok */
+  .no-break {
+    break-inside: avoid-page !important;
+    page-break-inside: avoid !important;
+  }
+  .keep-together {
+    break-inside: avoid-page !important;
+    page-break-inside: avoid !important;
+  }
+  .keep-with-prev {
+    break-before: avoid-page !important;
+  }
+
+  /* Kompres tanda tangan saat print */
+  .sig-section {
+    margin-top: 6mm !important;
+  }
+  .sig-grid {
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 6px !important;
+  }
+  .sig-card {
+    padding: 6px !important;
+    border-radius: 6px !important;
+  }
+  .sig-title {
+    font-size: 9px !important;
+  }
+  .sig-pad {
+    height: 28px !important;
+    background: #f9fafb !important;
+  }
+  .sig-name {
+    margin-top: 6px !important;
+    font-size: 11px !important;
+  }
+  .sig-role {
+    font-size: 9px !important;
+  }
+
+  /* Notes plain (tanpa border) */
+  .note-block {
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+  }
+}
+
+/* Visibilitas khusus */
+@media screen {
+  .print-only {
+    display: none !important;
+  }
+}
+@media print {
+  .screen-only {
+    display: none !important;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes scaleOut {
+  from {
+    transform: scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: scale(0.96);
+    opacity: 0;
+  }
+}
+
+.animate-scaleOut {
+  animation: scaleOut 0.25s ease-in forwards;
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.2s ease-out;
+}
+
+.animate-scaleIn {
+  animation: scaleIn 0.25s ease-out;
+}
+
+.border-ktp {
+  border: 2px solid #3b82f6; /* biru */
+}
+.border-npwp {
+  border: 2px solid #8b5cf6; /* ungu */
+}
+.border-bpjs-kesehatan {
+  border: 2px solid #16a34a; /* hijau */
+}
+.border-bpjs-ketenagakerjaan {
+  border: 2px solid #0d9488; /* teal */
+}
+.border-sim {
+  border: 2px solid #6366f1; /* indigo */
+}
+.border-passport {
+  border: 2px solid #ec4899; /* pink */
+}
+.border-other {
+  border: 2px solid #9ca3af; /* abu-abu */
+}
+.border-default {
+  border: 2px solid #d1d5db; /* abu-abu terang */
+}
+
+/* ================= CALENDAR CELL ================= */
+.day-cell {
+  height: 96px;
+  border: 1px solid #e5e7eb;
+  background: #ffffff;
+  padding: 8px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.day-cell:hover {
+  background: #f9fafb;
+}
+
+.day-cell.empty {
+  background: #f3f4f6;
+  border: none;
+}
+
+/* ================= DAY HEADER ================= */
+.day-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.day-number {
+  font-weight: 600;
+  font-size: 14px;
+}
+.holiday-company {
+  background: #e0f2fe;
+  border-color: #38bdf8;
+}
+
+/* ================= BADGES ================= */
+.manual-badge {
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 10px;
+  padding: 2px 4px;
+  border-radius: 4px;
+}
+
+/* ================= LABELS ================= */
+.day-label {
+  margin-top: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.day-description {
+  margin-top: 2px;
+  font-size: 11px;
+  color: #6b7280;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ================= STATES ================= */
+
+/* Libur Nasional */
+.holiday-national {
+  background: #fee2e2;
+  border-color: #ef4444;
+}
+
+/* Cuti Bersama */
+.holiday-joint {
+  background: #ffedd5;
+  border-color: #f97316;
+}
+
+/* Weekend */
+.weekend {
+  background: #f3f4f6;
+  border-color: #d1d5db;
+}
+
+/* ================= TODAY ================= */
+.today {
+  outline: 2px solid #2563eb;
+  outline-offset: -2px;
+}
+
+/* Badge Hari Ini */
+.today-badge {
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 10px;
+  padding: 2px 4px;
+  border-radius: 4px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* warna */
+.bg-red-500 {
+  background-color: #ef4444;
+}
+
+.bg-orange-500 {
+  background-color: #f97316;
+}
+
+.bg-gray-300 {
+  background-color: #d1d5db;
+}
+
+.bg-blue-500 {
+  background-color: #6299f3;
+}
+.bg-blue-700 {
+  background-color: #2563eb;
+}
+
+/* CUSTOM CSS (khusus untuk halaman detail absensi admin) */

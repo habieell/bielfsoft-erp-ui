@@ -1,0 +1,14 @@
+# Dependencies & build outputs
+node_modules/
+.next/
+out/
+dist/
+build/
+
+# Project metadata
+package.json
+package-lock.json
+components.json
+
+# Documentation
+*.md
