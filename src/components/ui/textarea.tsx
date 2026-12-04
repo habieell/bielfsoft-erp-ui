@@ -5,7 +5,7 @@ export interface TextareaProps extends Omit<
   React.TextareaHTMLAttributes<HTMLTextAreaElement>,
   'value'
 > {
-  value?: string | null; // fleksibel bisa null
+  value?: string | null;
 }
 
 const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
@@ -13,11 +13,11 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
     return (
       <textarea
         className={cn(
-          'shadow-3xl placeholder:text-gray min-h-24 w-full rounded-lg px-3.5 py-3 leading-tight font-medium text-black outline-hidden placeholder:font-medium focus:ring-1 focus:ring-black disabled:cursor-not-allowed disabled:opacity-50',
+          'min-h-24 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-sm leading-relaxed font-medium text-slate-900 shadow-2xs outline-hidden transition-all placeholder:text-slate-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 disabled:cursor-not-allowed disabled:opacity-50',
           className
         )}
         ref={ref}
-        value={value ?? ''} // kalau null/undefined jadi ''
+        value={value ?? ''}
         {...props}
       />
     );

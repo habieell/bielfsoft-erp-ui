@@ -1,12 +1,10 @@
-// ui-hris\src\components\ui\table.tsx
-
 import * as React from 'react';
 
 import { cn } from '@/utils/utils';
 
 const Table = React.forwardRef<HTMLTableElement, React.HTMLAttributes<HTMLTableElement>>(
   ({ className, ...props }, ref) => (
-    <div className="relative w-full overflow-auto">
+    <div className="relative w-full overflow-x-auto rounded-2xl border border-slate-200/90 bg-white">
       <table ref={ref} className={cn('w-full caption-bottom text-sm', className)} {...props} />
     </div>
   )
@@ -17,7 +15,14 @@ const TableHeader = React.forwardRef<
   HTMLTableSectionElement,
   React.HTMLAttributes<HTMLTableSectionElement>
 >(({ className, ...props }, ref) => (
-  <thead ref={ref} className={cn('bg-black text-white [&_tr]:border-0', className)} {...props} />
+  <thead
+    ref={ref}
+    className={cn(
+      'border-b border-slate-200/90 bg-slate-50/90 text-slate-600 [&_tr]:border-0',
+      className
+    )}
+    {...props}
+  />
 ));
 TableHeader.displayName = 'TableHeader';
 
@@ -25,7 +30,7 @@ const TableBody = React.forwardRef<
   HTMLTableSectionElement,
   React.HTMLAttributes<HTMLTableSectionElement>
 >(({ className, ...props }, ref) => (
-  <tbody ref={ref} className={cn('divide-y divide-gray-300', className)} {...props} />
+  <tbody ref={ref} className={cn('divide-y divide-slate-100 bg-white', className)} {...props} />
 ));
 TableBody.displayName = 'TableBody';
 
@@ -33,13 +38,24 @@ const TableFooter = React.forwardRef<
   HTMLTableSectionElement,
   React.HTMLAttributes<HTMLTableSectionElement>
 >(({ className, ...props }, ref) => (
-  <tfoot ref={ref} className={cn('bg-muted/50 font-medium', className)} {...props} />
+  <tfoot
+    ref={ref}
+    className={cn('border-t border-slate-200 bg-slate-50/70 font-medium text-slate-700', className)}
+    {...props}
+  />
 ));
 TableFooter.displayName = 'TableFooter';
 
 const TableRow = React.forwardRef<HTMLTableRowElement, React.HTMLAttributes<HTMLTableRowElement>>(
   ({ className, ...props }, ref) => (
-    <tr ref={ref} className={cn('transition-color', className)} {...props} />
+    <tr
+      ref={ref}
+      className={cn(
+        'transition-colors hover:bg-slate-50/80 data-[state=selected]:bg-emerald-50/60',
+        className
+      )}
+      {...props}
+    />
   )
 );
 TableRow.displayName = 'TableRow';
@@ -51,7 +67,7 @@ const TableHead = React.forwardRef<
   <th
     ref={ref}
     className={cn(
-      'p-4 text-left align-middle text-xs font-semibold whitespace-nowrap text-white first:pl-5 last:pr-5',
+      'px-4 py-3.5 text-left align-middle text-[11px] font-semibold tracking-wider whitespace-nowrap text-slate-500 uppercase first:pl-5 last:pr-5',
       className
     )}
     {...props}
@@ -66,7 +82,7 @@ const TableCell = React.forwardRef<
   <td
     ref={ref}
     className={cn(
-      'px-4 py-3.5 align-middle text-xs/tight font-medium whitespace-nowrap text-black first:pl-5 last:pr-5 last:text-right [&:has([role=checkbox])]:pr-0',
+      'px-4 py-3.5 align-middle text-[13px] font-medium whitespace-nowrap text-slate-800 first:pl-5 last:pr-5 last:text-right [&:has([role=checkbox])]:pr-0',
       className
     )}
     {...props}
@@ -78,7 +94,7 @@ const TableCaption = React.forwardRef<
   HTMLTableCaptionElement,
   React.HTMLAttributes<HTMLTableCaptionElement>
 >(({ className, ...props }, ref) => (
-  <caption ref={ref} className={cn('text-muted-foreground mt-4 text-sm', className)} {...props} />
+  <caption ref={ref} className={cn('mt-3 text-xs text-slate-500', className)} {...props} />
 ));
 TableCaption.displayName = 'TableCaption';
 

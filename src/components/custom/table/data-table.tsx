@@ -178,35 +178,47 @@ export function DataTable<TData, TValue>({
   /* ================= UI ================= */
 
   return (
-    <div>
+    <div className="space-y-3">
       {/* VIEW SWITCH */}
       {enableViewSwitch && renderCard && (
-        <div className="mb-2 flex justify-end gap-1">
-          <Button
-            size="small"
-            variant={viewMode === 'table' ? 'black' : 'ghost'}
-            onClick={() => setViewMode('table')}
-          >
-            <TableIcon className="h-4 w-4" />
-          </Button>
+        <div className="flex justify-end">
+          <div className="inline-flex items-center gap-0.5 rounded-xl border border-slate-200 bg-slate-100/80 p-0.5">
+            <Button
+              size="small"
+              variant={viewMode === 'table' ? 'default' : 'ghost'}
+              className={
+                viewMode === 'table'
+                  ? 'rounded-lg bg-white text-slate-900 shadow-2xs ring-0 hover:bg-white'
+                  : 'rounded-lg text-slate-500'
+              }
+              onClick={() => setViewMode('table')}
+            >
+              <TableIcon className="h-3.5 w-3.5" />
+            </Button>
 
-          <Button
-            size="small"
-            variant={viewMode === 'card' ? 'black' : 'ghost'}
-            onClick={() => setViewMode('card')}
-          >
-            <LayoutGrid className="h-4 w-4" />
-          </Button>
+            <Button
+              size="small"
+              variant={viewMode === 'card' ? 'default' : 'ghost'}
+              className={
+                viewMode === 'card'
+                  ? 'rounded-lg bg-white text-slate-900 shadow-2xs ring-0 hover:bg-white'
+                  : 'rounded-lg text-slate-500'
+              }
+              onClick={() => setViewMode('card')}
+            >
+              <LayoutGrid className="h-3.5 w-3.5" />
+            </Button>
+          </div>
         </div>
       )}
 
       {/* TABLE */}
       {viewMode === 'table' && (
-        <div className="w-full overflow-x-auto rounded-b-lg bg-white shadow-sm">
+        <div className="w-full overflow-x-auto rounded-2xl border border-slate-200/80 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
           {mounted && portalTarget
             ? createPortal(
                 <InputSearch
-                  placeholder={`Search ${filterField || ''}`}
+                  placeholder={`Cari ${filterField || 'data'}...`}
                   value={(table.getColumn(filterField)?.getFilterValue() as string) ?? ''}
                   onChange={(e) => table.getColumn(filterField)?.setFilterValue(e.target.value)}
                 />,
@@ -230,7 +242,7 @@ export function DataTable<TData, TValue>({
                             {flexRender(header.column.columnDef.header, header.getContext())}
 
                             {header.column.getCanSort() && (
-                              <span className="ml-1 text-xs">
+                              <span className="ml-1 text-[10px] text-slate-400">
                                 {{
                                   asc: '↑',
                                   desc: '↓',
@@ -264,9 +276,9 @@ export function DataTable<TData, TValue>({
                   <TableRow>
                     <TableCell
                       colSpan={finalColumns.length}
-                      className="h-24 text-center text-lg font-semibold"
+                      className="h-28 text-center text-sm font-medium text-slate-400"
                     >
-                      No results.
+                      Belum ada data yang sesuai dengan filter saat ini.
                     </TableCell>
                   </TableRow>
                 )}
@@ -282,9 +294,12 @@ export function DataTable<TData, TValue>({
       {/* FOOTER */}
       {isRemovePagination ? (
         viewAllHref ? (
-          <div className="flex justify-end border-t px-4 py-3">
-            <Link href={viewAllHref} className="text-sm font-medium text-black hover:underline">
-              {viewAllLabel ?? 'View all'}
+          <div className="flex justify-end border-t border-slate-100 px-4 py-3">
+            <Link
+              href={viewAllHref}
+              className="text-xs font-semibold text-emerald-700 hover:text-emerald-800 hover:underline"
+            >
+              {viewAllLabel ?? 'Lihat semua →'}
             </Link>
           </div>
         ) : null

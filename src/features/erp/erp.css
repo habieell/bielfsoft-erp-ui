@@ -3215,3 +3215,25 @@
     height: 28px;
   }
 }
+
+
+/* Cross-Module ERP 2.0 Surface & Card Normalizer (Covers All 12 Feature Modules) */
+.erp-main .shadow-3xl {
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 8px 24px -16px rgba(15, 23, 42, 0.12) !important;
+  border-color: rgba(226, 232, 240, 0.9);
+}
+
+.erp-main table thead.bg-black {
+  background: #f8fafc !important;
+  color: #475569 !important;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.erp-main table thead.bg-black th {
+  color: #475569 !important;
+  font-size: 11px !important;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}

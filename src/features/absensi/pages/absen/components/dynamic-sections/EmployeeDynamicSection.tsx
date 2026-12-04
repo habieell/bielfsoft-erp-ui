@@ -270,64 +270,113 @@ export default function EmployeeDynamic({ attendanceId }: Props) {
   }
 
   return (
-    <div className="mx-auto max-w-screen-xl space-y-5 px-3 sm:px-4 lg:px-6">
-      {/* Header */}
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-        <h2 className="text-2xl leading-tight font-semibold">Detail Absensi Saya</h2>
-        <div className="flex flex-wrap gap-2">
+    <div className="mx-auto w-full space-y-5">
+      {/* Reborn Header Bar */}
+      <div className="flex flex-col gap-3 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)] sm:flex-row sm:items-center sm:justify-between sm:px-5">
+        <div className="flex min-w-0 items-center gap-3">
           <Button
             variant="outline-general"
             size="small"
+            className="h-9 w-9 shrink-0 rounded-xl p-0"
             onClick={() => router.push(paths.absensi.root)}
+            aria-label="Kembali"
           >
-            <ArrowLeft className="mr-2 h-4 w-4" /> Kembali
+            <ArrowLeft className="h-4 w-4" />
           </Button>
-          <Button onClick={() => setOpenNotes(true)} variant="black" className="sm:size-default">
-            <MessageSquarePlus className="mr-2 h-4 w-4" /> Tambah/Edit Catatan
-          </Button>
+          <div className="min-w-0">
+            <div className="text-[10px] font-bold tracking-[0.14em] text-emerald-700 uppercase">
+              PRESENSI TERVERIFIKASI
+            </div>
+            <h2 className="truncate text-lg leading-tight font-bold tracking-tight text-slate-900 sm:text-xl">
+              Detail Absensi Saya
+            </h2>
+          </div>
         </div>
+
+        <Button
+          onClick={() => setOpenNotes(true)}
+          variant="success"
+          className="h-9 rounded-xl px-4 text-xs font-semibold"
+        >
+          <MessageSquarePlus className="h-4 w-4" />
+          Tambah / Edit Catatan
+        </Button>
       </div>
 
-      {/* Hero */}
-      <Card className="p-5">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
-          <div className="flex items-center gap-3">
+      {/* Reborn Identity Banner */}
+      <div className="rounded-2xl border border-slate-200/90 bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950 p-5 text-white shadow-sm">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-4">
             <Avatar
               src={fetchedUser?.photo_url || '/images/avatar.svg'}
               alt={fetchedUser?.nickname || 'nickname'}
-              size={70}
-              className="cursor-pointer transition hover:scale-105"
+              size={64}
+              className="cursor-pointer ring-2 ring-white/20 transition hover:scale-105"
               onClick={() => {
                 setPreviewSrc(fetchedUser?.photo_url || '/images/avatar.svg');
                 setPhotoModalOpen(true);
               }}
             />
             <div className="min-w-0">
-              <div className="text-base font-semibold sm:text-lg">
+              <div className="truncate text-base font-bold tracking-tight text-white sm:text-lg">
                 {fetchedUser?.first_name} {fetchedUser?.last_name}
               </div>
-              <div className="text-xs text-gray-500">
-                NIP: <span className="font-medium">{fetchedUser?.nip}</span>
+              <div className="mt-0.5 font-mono text-xs text-slate-300">
+                NIP · {fetchedUser?.nip || '—'}
               </div>
             </div>
           </div>
 
-          <div className="mt-1 flex items-center gap-2 sm:mt-0 sm:ml-auto">
+          <div className="flex flex-wrap items-center gap-2.5">
             <StatusBadge status={data.status} />
-            <div className="flex items-center gap-2 text-sm text-gray-700">
-              <CalendarDays className="h-4 w-4 opacity-70" />
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-medium text-slate-100">
+              <CalendarDays className="h-3.5 w-3.5 text-emerald-300" />
               {toHumanDate(data.date)}
             </div>
           </div>
         </div>
-      </Card>
 
+        {/* Inline 4-Metric Strip */}
+        <div className="mt-4 grid grid-cols-2 gap-2.5 border-t border-white/10 pt-4 sm:grid-cols-4">
+          <div className="rounded-xl bg-white/5 px-3 py-2.5">
+            <div className="text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
+              Check-In
+            </div>
+            <div className="mt-1 font-mono text-sm font-bold text-emerald-300">{inTime}</div>
+          </div>
+          <div className="rounded-xl bg-white/5 px-3 py-2.5">
+            <div className="text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
+              Check-Out
+            </div>
+            <div className="mt-1 font-mono text-sm font-bold text-sky-300">{outTime}</div>
+          </div>
+          <div className="rounded-xl bg-white/5 px-3 py-2.5">
+            <div className="text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
+              Tanggal
+            </div>
+            <div className="mt-1 text-xs font-semibold text-white">{toHumanDate(data.date)}</div>
+          </div>
+          <div className="rounded-xl bg-white/5 px-3 py-2.5">
+            <div className="text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
+              Status
+            </div>
+            <div className="mt-1 text-xs font-semibold text-white">{data.status || '—'}</div>
+          </div>
+        </div>
+      </div>
+
+      {/* Bento 2-Column Check-In & Check-Out */}
       <div className="grid gap-4 lg:grid-cols-2">
         {/* Check-In */}
         <Card className="p-5">
-          <div className="mb-3 flex items-center gap-2">
-            <CheckCircle2 className="h-4 w-4 text-gray-700" />
-            <h3 className="text-sm font-semibold text-gray-800">Check-In</h3>
+          <div className="mb-3.5 flex items-center justify-between border-b border-slate-100 pb-3">
+            <div className="flex items-center gap-2">
+              <span className="grid h-7 w-7 place-items-center rounded-lg bg-emerald-50 text-emerald-700">
+                <CheckCircle2 className="h-4 w-4" />
+              </span>
+              <h3 className="text-sm font-bold tracking-tight text-slate-900">Bukti Check-In</h3>
+            </div>
+            <span className="font-mono text-xs font-semibold text-emerald-700">{inTime}</span>
           </div>
           <div className="grid gap-3 md:grid-cols-2">
             <PhotoBox
@@ -338,21 +387,26 @@ export default function EmployeeDynamic({ attendanceId }: Props) {
                 setPhotoModalOpen(true);
               }}
             />
-            <div className="space-y-3">
-              <KV label="Waktu" icon={<Clock className="h-4 w-4" />} value={inTime} />
-              <KV label="Lokasi" icon={<MapPin className="h-4 w-4" />} value={inAddr} />
+            <div className="space-y-2.5">
+              <KV label="Waktu Masuk" icon={<Clock className="h-4 w-4" />} value={inTime} />
+              <KV label="Lokasi GPS" icon={<MapPin className="h-4 w-4" />} value={inAddr} />
             </div>
           </div>
-          <div className="mt-3">
+          <div className="mt-3 overflow-hidden rounded-xl border border-slate-200/80">
             <MiniMap lat={inLat} lng={inLng} />
           </div>
         </Card>
 
         {/* Check-Out */}
         <Card className="p-5">
-          <div className="mb-3 flex items-center gap-2">
-            <CheckCircle2 className="h-4 w-4 text-gray-700" />
-            <h3 className="text-sm font-semibold text-gray-800">Check-Out</h3>
+          <div className="mb-3.5 flex items-center justify-between border-b border-slate-100 pb-3">
+            <div className="flex items-center gap-2">
+              <span className="grid h-7 w-7 place-items-center rounded-lg bg-sky-50 text-sky-700">
+                <CheckCircle2 className="h-4 w-4" />
+              </span>
+              <h3 className="text-sm font-bold tracking-tight text-slate-900">Bukti Check-Out</h3>
+            </div>
+            <span className="font-mono text-xs font-semibold text-sky-700">{outTime}</span>
           </div>
           <div className="grid gap-3 md:grid-cols-2">
             <PhotoBox
@@ -363,51 +417,39 @@ export default function EmployeeDynamic({ attendanceId }: Props) {
                 setPhotoModalOpen(true);
               }}
             />
-
-            <div className="space-y-3">
-              <KV label="Waktu" icon={<Clock className="h-4 w-4" />} value={outTime} />
-              <KV label="Lokasi" icon={<MapPin className="h-4 w-4" />} value={outAddr} />
+            <div className="space-y-2.5">
+              <KV label="Waktu Pulang" icon={<Clock className="h-4 w-4" />} value={outTime} />
+              <KV label="Lokasi GPS" icon={<MapPin className="h-4 w-4" />} value={outAddr} />
             </div>
           </div>
-          <div className="mt-3">
+          <div className="mt-3 overflow-hidden rounded-xl border border-slate-200/80">
             <MiniMap lat={outLat} lng={outLng} />
           </div>
         </Card>
       </div>
 
-      {/* Ringkasan */}
-      <Card className="p-5">
-        <h3 className="mb-3 text-sm font-semibold">Ringkasan</h3>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <div
-            className="w-full max-w-full min-w-0 rounded-2xl border-0 bg-white p-4 shadow-sm ring-1 ring-gray-300"
-            style={{ border: 0 }}
-          >
-            <div className="text-[12px] font-medium text-gray-700">Status</div>
-            <div className="mt-1">
-              <StatusBadge status={data.status} />
-            </div>
-          </div>
-          <KV label="Tanggal" value={toHumanDate(data.date)} />
-          <KV label="Check-In" icon={<Clock className="h-4 w-4" />} value={inTime} />
-          <KV label="Check-Out" icon={<Clock className="h-4 w-4" />} value={outTime} />
-        </div>
-      </Card>
-
       {/* Catatan */}
       <Card className="p-5">
-        <h3 className="mb-3 text-sm font-semibold">Catatan</h3>
+        <div className="mb-3 flex items-center justify-between">
+          <h3 className="text-sm font-bold tracking-tight text-slate-900">Catatan Presensi</h3>
+          <button
+            type="button"
+            onClick={() => setOpenNotes(true)}
+            className="text-xs font-semibold text-emerald-700 hover:underline"
+          >
+            Ubah catatan
+          </button>
+        </div>
 
-        <div
-          className="w-full max-w-full min-w-0 overflow-hidden rounded-lg border-0 bg-white p-3 shadow-sm ring-1 ring-gray-300 sm:rounded-2xl sm:p-4"
-          style={{ border: 0 }}
-        >
+        <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-4">
           {noteText ? (
-            <div className="text-sm leading-relaxed [overflow-wrap:anywhere] break-words whitespace-pre-wrap text-gray-800 sm:text-[13px]">
+            <div className="text-sm leading-relaxed [overflow-wrap:anywhere] break-words whitespace-pre-wrap text-slate-800">
               {noteText}
             </div>
           ) : (
-            <div className="text-sm leading-relaxed text-gray-500 sm:text-[13px]">—</div>
+            <div className="text-xs text-slate-400 italic">
+              Belum ada catatan tambahan untuk presensi hari ini.
+            </div>
           )}
         </div>
       </Card>

@@ -585,42 +585,48 @@ export default function AttendanceHistoryPage() {
   }, [router]);
 
   return (
-    <div className="max-w-full-xl mx-auto space-y-4 px-3 sm:px-4 lg:px-6">
-      {/* Header */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="min-w-0">
-          <h2 className="mb-4 text-2xl leading-tight font-semibold text-black">Riwayat Absensi</h2>
-        </div>
-
-        <div className="flex w-full items-center justify-center gap-2 sm:w-auto sm:justify-end">
+    <div className="mx-auto w-full space-y-5">
+      {/* Reborn Header Bar */}
+      <div className="flex flex-col gap-3 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)] sm:flex-row sm:items-center sm:justify-between sm:px-5">
+        <div className="flex min-w-0 items-center gap-3">
           <Button
             type="button"
-            variant="black"
+            variant="outline-general"
             size="small"
-            className="h-9 w-26 rounded-xl p-0"
+            className="h-9 w-9 shrink-0 rounded-xl p-0"
             onClick={goBack}
             title="Kembali"
+            aria-label="Kembali"
           >
             <ArrowLeft className="h-4 w-4" />
-            Kembali
           </Button>
+          <div className="min-w-0">
+            <div className="text-[10px] font-bold tracking-[0.14em] text-emerald-700 uppercase">
+              PRESENSI HARIAN
+            </div>
+            <h2 className="truncate text-lg leading-tight font-bold tracking-tight text-slate-900 sm:text-xl">
+              Riwayat Absensi
+            </h2>
+          </div>
+        </div>
 
+        <div className="flex items-center justify-between gap-2 sm:justify-end">
           {/* Toggle (desktop only) */}
-          <div className="hidden shrink-0 overflow-hidden rounded-xl border border-black/10 bg-white md:inline-flex">
+          <div className="hidden shrink-0 overflow-hidden rounded-xl border border-slate-200 bg-slate-50 p-0.5 md:inline-flex">
             <button
               type="button"
               onClick={() => setView('cards')}
               aria-pressed={view === 'cards'}
               className={cn(
-                'inline-flex h-9 items-center gap-1 px-3 text-sm font-semibold transition',
+                'inline-flex h-8 items-center gap-1.5 rounded-lg px-3 text-xs font-semibold transition',
                 view === 'cards'
-                  ? 'bg-black text-white'
-                  : 'text-[var(--color-gray)] hover:bg-black/[0.03]'
+                  ? 'bg-white text-slate-900 shadow-xs'
+                  : 'text-slate-500 hover:text-slate-900'
               )}
               title="Cards"
             >
-              <LayoutGrid className="h-4 w-4" />
-              <span className="hidden lg:inline">Cards</span>
+              <LayoutGrid className="h-3.5 w-3.5" />
+              <span className="hidden lg:inline">Kartu</span>
             </button>
 
             <button
@@ -628,15 +634,15 @@ export default function AttendanceHistoryPage() {
               onClick={() => setView('table')}
               aria-pressed={view === 'table'}
               className={cn(
-                'inline-flex h-9 items-center gap-1 border-l border-black/10 px-3 text-sm font-semibold transition',
+                'inline-flex h-8 items-center gap-1.5 rounded-lg px-3 text-xs font-semibold transition',
                 view === 'table'
-                  ? 'bg-black text-white'
-                  : 'text-[var(--color-gray)] hover:bg-black/[0.03]'
+                  ? 'bg-white text-slate-900 shadow-xs'
+                  : 'text-slate-500 hover:text-slate-900'
               )}
               title="Table"
             >
-              <TableIcon className="h-4 w-4" />
-              <span className="hidden lg:inline">Table</span>
+              <TableIcon className="h-3.5 w-3.5" />
+              <span className="hidden lg:inline">Tabel</span>
             </button>
           </div>
 
@@ -645,13 +651,13 @@ export default function AttendanceHistoryPage() {
             type="button"
             variant="outline-general"
             size="small"
-            className="h-9 shrink-0 rounded-xl px-3"
+            className="h-9 shrink-0 rounded-xl px-3.5"
             onClick={() => setFilterOpen(true)}
           >
-            <FilterIcon className="mr-2 h-4 w-4" />
+            <FilterIcon className="h-3.5 w-3.5" />
             Filter
             {activeFilterCount > 0 && (
-              <span className="ml-2 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--color-primary)] px-1.5 text-[11px] font-semibold text-white">
+              <span className="ml-1 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-emerald-600 px-1.5 text-[10px] font-bold text-white">
                 {activeFilterCount}
               </span>
             )}
@@ -666,15 +672,15 @@ export default function AttendanceHistoryPage() {
         onSubmit={handleSubmitPhoto}
       />
 
-      {/* Hari ini & Tombol Absen Masuk / Pulang */}
-      <div className="grid gap-4 lg:grid-cols-2">
-        <Card className="rounded-2xl border border-black/10 bg-white p-4 shadow-sm">
-          <div className="flex items-center justify-between gap-3">
+      {/* Bento Command Strip: Status Hari Ini + Presensi Cepat */}
+      <div className="grid gap-4 lg:grid-cols-12">
+        <div className="rounded-2xl border border-slate-200/90 bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950 p-5 text-white shadow-sm lg:col-span-5">
+          <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
-              <div className="text-xs font-semibold tracking-wide text-[var(--color-gray)]">
+              <div className="text-[10px] font-bold tracking-[0.14em] text-emerald-300 uppercase">
                 STATUS KEHADIRAN HARI INI
               </div>
-              <div className="mt-1 text-sm font-semibold text-black">
+              <div className="mt-1 text-base font-bold tracking-tight text-white">
                 {format(new Date(), 'EEEE, dd MMM yyyy', { locale: localeID })}
               </div>
             </div>
@@ -683,46 +689,51 @@ export default function AttendanceHistoryPage() {
             </Badge>
           </div>
 
-          <div className="mt-3 grid grid-cols-2 gap-2">
-            <SmallKV
-              icon={<LogIn className="h-4 w-4" />}
-              label="Waktu Masuk"
-              value={todayRow?.checkIn?.time ?? '—'}
-            />
-            <SmallKV
-              icon={<LogOut className="h-4 w-4" />}
-              label="Waktu Pulang"
-              value={todayRow?.checkOut?.time ?? '—'}
-            />
-          </div>
-        </Card>
-
-        <TodayPanel onAbsenMasuk={openMasuk} onAbsenPulang={openPulang} />
-      </div>
-
-      {/* Ringkasan Bulan */}
-      <div className="space-y-3">
-        <div className="flex items-end justify-between">
-          <div className="min-w-0">
-            <div className="text-2xl font-semibold text-black">Absensi Bulan</div>
-            <div className="mt-1 text-sm text-[var(--color-gray)]">
-              Ringkasan absensi per bulan.
+          <div className="mt-4 grid grid-cols-2 gap-3">
+            <div className="rounded-xl border border-white/10 bg-white/5 px-3.5 py-3 backdrop-blur-xs">
+              <div className="flex items-center gap-1.5 text-[11px] font-medium text-slate-300">
+                <LogIn className="h-3.5 w-3.5 text-emerald-400" />
+                Waktu Masuk
+              </div>
+              <div className="mt-1.5 font-mono text-lg font-bold tracking-tight text-white">
+                {todayRow?.checkIn?.time ?? '—'}
+              </div>
+            </div>
+            <div className="rounded-xl border border-white/10 bg-white/5 px-3.5 py-3 backdrop-blur-xs">
+              <div className="flex items-center gap-1.5 text-[11px] font-medium text-slate-300">
+                <LogOut className="h-3.5 w-3.5 text-sky-400" />
+                Waktu Pulang
+              </div>
+              <div className="mt-1.5 font-mono text-lg font-bold tracking-tight text-white">
+                {todayRow?.checkOut?.time ?? '—'}
+              </div>
             </div>
           </div>
         </div>
 
-        <div className="flex items-center justify-between gap-3">
-          <div className="relative w-full max-w-[2000px]">
-            <Input
-              type="month"
-              value={monthKey}
-              onChange={(e) => setMonthKey(e.target.value)}
-              className={cn(
-                'h-10 w-44 rounded-xl border border-black/10 bg-white text-sm font-semibold text-black shadow-sm',
-                'appearance-none'
-              )}
-            />
+        <div className="lg:col-span-7">
+          <TodayPanel onAbsenMasuk={openMasuk} onAbsenPulang={openPulang} />
+        </div>
+      </div>
+
+      {/* Ringkasan Bulan */}
+      <div className="space-y-3 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)] sm:p-5">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="min-w-0">
+            <div className="text-base font-bold tracking-tight text-slate-900">
+              Rekap Kehadiran — <span className="text-emerald-700 capitalize">{monthLabel}</span>
+            </div>
+            <div className="mt-0.5 text-xs text-slate-500">
+              Statistik kehadiran bulanan berdasarkan data presensi terverifikasi.
+            </div>
           </div>
+
+          <Input
+            type="month"
+            value={monthKey}
+            onChange={(e) => setMonthKey(e.target.value)}
+            className="h-9 w-full rounded-xl sm:w-44"
+          />
         </div>
 
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
@@ -741,8 +752,6 @@ export default function AttendanceHistoryPage() {
             value={monthSummary.mangkir}
           />
         </div>
-
-        <div className="text-xs font-semibold text-black/70 capitalize">{monthLabel}</div>
       </div>
 
       <div className="space-y-3 md:hidden">

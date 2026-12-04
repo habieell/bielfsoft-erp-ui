@@ -53,11 +53,11 @@ const SelectTrigger = React.forwardRef<
   <SelectPrimitive.Trigger
     ref={ref}
     className={cn(
-      'mb-0! flex w-full items-center justify-between gap-1.5 rounded-lg px-3.5 py-2.5 text-left',
-      'text-gray shadow-3xl placeholder:text-gray text-sm/[18px] font-medium transition-all',
-      'focus-visible:outline-hidden disabled:cursor-not-allowed disabled:opacity-50',
-      'data-[state=open]:text-black [&>span]:line-clamp-1',
-      '[&[data-state=open]>svg]:rotate-180 [&[data-state=open]>svg]:text-black',
+      'mb-0! flex w-full items-center justify-between gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-left',
+      'text-sm/[18px] font-medium text-slate-900 shadow-2xs transition-all placeholder:text-slate-400',
+      'focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus-visible:outline-hidden disabled:cursor-not-allowed disabled:opacity-50',
+      'data-[state=open]:border-emerald-500 data-[state=open]:ring-2 data-[state=open]:ring-emerald-500/20 [&>span]:line-clamp-1',
+      '[&[data-state=open]>svg]:rotate-180 [&[data-state=open]>svg]:text-emerald-600',
       className
     )}
     {...props}

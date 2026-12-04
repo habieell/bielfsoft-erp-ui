@@ -6,14 +6,14 @@ import { EyeIcon, EyeOffIcon } from 'lucide-react';
 import * as React from 'react';
 
 const inputVariants = cva(
-  'text-sm relative w-full shadow-3xl placeholder:text-gray text-black font-medium px-3.5 py-2.5 rounded-lg disabled:pointer-events-none disabled:opacity-30 focus:ring-1 focus:ring-black outline-none',
+  'text-sm relative w-full rounded-xl border border-slate-200 bg-white placeholder:text-slate-400 text-slate-900 font-medium px-3.5 py-2.5 shadow-2xs transition-all disabled:pointer-events-none disabled:opacity-40 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none',
   {
     variants: {
       variant: {
         default: '',
-        Search: 'border border-gray-300 shadow-sm py-1.75 pl-8 pr-2 text-xs placeholder:text-black',
-        'input-form':
-          'focus:outline-4 pr-9 focus:outline-primary/20 outline-offset-0 focus:ring-1 focus:ring-primary',
+        Search:
+          'border-slate-200 bg-slate-50/70 py-2 pl-9 pr-3 text-xs placeholder:text-slate-400 focus:bg-white',
+        'input-form': 'pr-9 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20',
       },
     },
     defaultVariants: {
@@ -27,8 +27,6 @@ export interface InputProps
   asChild?: boolean;
   iconLeft?: React.ReactNode;
   iconRight?: React.ReactNode;
-
-  /** optional upgrades */
   uppercase?: boolean;
   error?: boolean;
 }
@@ -59,7 +57,6 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
     const handleChange: React.ChangeEventHandler<HTMLInputElement> = (e) => {
       if (uppercase) {
         const next = e.target.value?.toUpperCase();
-        // set value back into the input element so RHF / controlled state can pick it up
         e.target.value = next;
       }
       onChange?.(e);
@@ -77,20 +74,20 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
             inputVariants({ variant }),
             isIconLeft,
             isIconRight,
-            uppercase && 'uppercase', // optional visual
-            error && 'border border-red-500 focus:ring-red-500', // optional error style
+            uppercase && 'uppercase',
+            error && 'border-rose-400 focus:border-rose-500 focus:ring-rose-500/20',
             className
           )}
         />
 
         {iconLeft && (
-          <span className="text-gray pointer-events-none absolute inset-y-0 left-0 flex w-9 items-center justify-center">
+          <span className="pointer-events-none absolute inset-y-0 left-0 flex w-9 items-center justify-center text-slate-400">
             {iconLeft}
           </span>
         )}
 
         {iconRight && (
-          <span className="text-gray pointer-events-none absolute inset-y-0 right-0 flex w-9 items-center justify-center">
+          <span className="pointer-events-none absolute inset-y-0 right-0 flex w-9 items-center justify-center text-slate-400">
             {iconRight}
           </span>
         )}
@@ -99,7 +96,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
           <button
             type="button"
             tabIndex={-1}
-            className="absolute inset-y-0 right-0 flex w-9 items-center justify-center"
+            className="absolute inset-y-0 right-0 flex w-9 items-center justify-center text-slate-400 hover:text-slate-700"
             onClick={() => setFieldType(fieldType === 'password' ? 'text' : 'password')}
           >
             {fieldType === 'password' ? (
